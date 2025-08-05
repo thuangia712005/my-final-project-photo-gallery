@@ -1,0 +1,56 @@
+/* ===== MOBILE FIRST ===== */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+figure {
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 5px;
+  background-color: #fff;
+  color: #000;
+}
+
+/* ===== TABLET VIEW ===== */
+@media (min-width: 772px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  figure {
+    border-radius: 50%;
+  }
+
+  figure:last-of-type {
+    grid-column: span 2;
+  }
+}
+
+/* ===== LARGE SCREEN ===== */
+@media (min-width: 992px) {
+  figure {
+    border-radius: 0;
+  }
+
+  figure:nth-of-type(3n) {
+    grid-column: span 2;
+  }
+}
+
+/* ===== DARK MODE ===== */
+@media (prefers-color-scheme: dark) {
+  figure {
+    background-color: #1e1e1e;
+    color: #ffe600;
+    border-color: #000;
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
